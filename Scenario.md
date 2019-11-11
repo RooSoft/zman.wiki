@@ -1,6 +1,6 @@
 # How to setup automatic snapshots on a Linux ZFS pool
 
-Lets say you have an hypervisor with a VM. The OS resides in `largepool/base-100-disk-0`. To persist data in an isolated fashion, you've provided it with a different volume on a different pool: `smallpool/data`.
+Lets say you have a Proxmox hypervisor with a VM running with an id of 100. The VM's OS resides in `largepool/base-100-disk-0`. To persist data in an isolated fashion, you've provided it with a different volume on a different pool: `smallpool/data`.
 
 ## Listing current ZFS pools
 ```bash
