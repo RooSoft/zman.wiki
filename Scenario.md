@@ -11,3 +11,10 @@ largepool/base-100-disk-0  7.69G  2.29T     7.69G  /largepool/base-100-disk-0
 smallpool                  52.8M  2.11T      192K  /smallpool
 smallpool/data             49.5M  2.11T      280K  /smallpool/data
 ```
+
+## Listing ZFS snapshots, an empty list for now...
+```bash
+# zfs list -t snapshot
+NAME                                                   USED  AVAIL     REFER  MOUNTPOINT
+```
+
