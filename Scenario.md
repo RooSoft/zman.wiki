@@ -106,7 +106,23 @@ NO EXPIRED SNAPSHOT
 NO OVERDUE POOL
 ```
 
-A quick status shows that all snapshots are up-to-date. As time goes, some will need to be renewed. For sure, both *hourly* snapshots will one hour later. Another call to `zman renew` would create two new snapshots, keeping all the previous ones. A day later, hourly snapshots and will expire. The command `zman purge` removes those snapshots from ZFS, liberating space in the process.
+A quick status shows that all snapshots are up-to-date. As time goes, some will need to be renewed. For sure, both *hourly* snapshots will one hour later. Another call to `zman renew` would create two new snapshots, keeping all the previous ones. A day later, *hourly* snapshots and will expire. The command `zman purge` removes those snapshots from ZFS, liberating space in the process.
 
 ## Automating the whole process
 
+Now it seems running `zman renew` and `zman purge` once per hour could do the trick of automating this whole process. On unix systems, cron is pretty well suited for that task. Let's create two cron jobs.
+
+```bash
+# crontab -e
+```
+
+An editor will pop up, send the following content:
+
+```cron
+0 * * * * root /usr/local/sbin/zman renew
+0 * * * * root /usr/local/sbin/zman purge
+```
+
+Cron requires full path of executables, as it has by default no notion of path.
+
+This will run both commands on the hour, every hour, essentially maintaining snapshots according to the schedule set in `/etc/zman/zman.yaml`.
