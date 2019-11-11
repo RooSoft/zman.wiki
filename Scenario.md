@@ -23,6 +23,32 @@ NAME  USED AVAIL REFER MOUNTPOINT
 
 | Pool                      | Monthly  | Daily | Hourly |
 | ------------------------- | -------: | ----: | -----: |
-| largepool/base-100-disk-0 | 0        | 30    | 24     |
+| largepool/base-100-disk-0 | 0        | 3     | 24     |
 | smallpool/data            | 3        | 31    | 24     |
- 
+
+Smallpool contains more sensible data that need to be kept in an offsite backup. It could also be part of an audit, so we're going to keep snapshots for 3 months. The latest 31 days will contain one snapshot each. The last 24 hours will also contain hourly backups. Any snapshot older than this schedule will be purged to save disk space.
+
+## Configuration file
+
+By convention, zman looks for a `/etc/zman/zman.yaml` file to figure out this schedule. It could be configured otherwise with the `--config` command line argument, but we'll keep things simple and opt for the former option.
+
+```yaml
+---
+zfs: /usr/local/sbin/zfs
+pools:
+- name: largepool/base-100-disk-0
+  frequencies:
+    - type: daily
+      quantity: 3
+    - type: hourly
+      quantity: 24
+
+- name: smallpool/data
+  frequencies:
+    - type: monthly
+      quantity: 3
+    - type: daily
+      quantity: 31
+    - type: hourly
+      quantity: 24
+```
