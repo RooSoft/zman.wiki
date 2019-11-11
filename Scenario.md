@@ -106,7 +106,7 @@ NO EXPIRED SNAPSHOT
 NO OVERDUE POOL
 ```
 
-A quick status shows that all snapshots are up-to-date. As time goes, some will need to be renewed. For sure, both *hourly* snapshots will one hour later. Another call to `zman renew` would create two new snapshots, keeping all the previous ones. A day later, *hourly* snapshots and will expire. The command `zman purge` removes those snapshots from ZFS, liberating space in the process.
+A quick status shows that all snapshots are up-to-date. As time goes, some will need to be renewed. For sure, both *hourly* snapshots will one hour later. Another call to `zman renew` would create two new snapshots, keeping all the previous ones. A day later, *hourly* snapshots and will expire. The command `zman purge` removes those snapshots from ZFS, liberating space on the filesystem.
 
 ## Automating the whole process
 
