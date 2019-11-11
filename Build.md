@@ -2,7 +2,7 @@
 
 This software depends on [Node.js](https://nodejs.org) v12 or later.
 
-After running one or more of the following commands from the project's root folder, executables will reside in the *dist* folder.
+After running one or more of the following commands from the project's root folder, executables will reside in the `dist` folder.
 
 ## Build for Linux
 
