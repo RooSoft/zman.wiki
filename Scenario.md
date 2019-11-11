@@ -22,7 +22,7 @@ NAME  USED AVAIL REFER MOUNTPOINT
 `largepool/base-100-disk-0` and `smallpool/data` need to be snapshotted according to different schedules. This table shows how many snapshots to keep for a given frequency.
 
 | Pool                      | Monthly  | Daily | Hourly |
-| ------------------------- |:--------:| -----:| ------:|
+| ------------------------- | -------: | ----: | -----: |
 | largepool/base-100-disk-0 | 0        | 30    | 24     |
 | smallpool/data            | 3        | 31    | 24     |
  
