@@ -52,3 +52,24 @@ pools:
     - type: hourly
       quantity: 24
 ```
+
+## Show zman status
+
+Now, zman knows which pools it has to monitor. Let's issue a `zman status` command.
+
+```bash
+# zman status
+
+NO ACTIVE SNAPSHOTS
+
+NO EXPIRED SNAPSHOTS
+
+OVERDUE POOLS
+
+POOL                       FREQUENCY   
+largepool/base-100-disk-0  daily     
+largepool/base-100-disk-0  hourly
+smallpool/data             monthly       
+smallpool/data             daily       
+smallpool/data             hourly 
+```
