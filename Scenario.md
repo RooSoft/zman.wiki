@@ -34,7 +34,7 @@ By convention, zman looks for a `/etc/zman/zman.yaml` file to figure out this sc
 
 ```yaml
 ---
-zfs: /usr/local/sbin/zfs
+zfs: /sbin/zfs
 pools:
 - name: largepool/base-100-disk-0
   frequencies:
@@ -72,4 +72,28 @@ largepool/base-100-disk-0  hourly
 smallpool/data             monthly       
 smallpool/data             daily       
 smallpool/data             hourly 
+```
+
+As might be expected, there are no related snapshot yet. Moreover, the 5 frequencies configured in `zman.yaml` are reflected here in a different format as overdue pools. Time to create them all in one shot with the `renew` command.
+
+## Renew overdue pools
+
+The renew command outputs all zfs commands it executes. Here, 5 snapshots have been created.
+
+```bash
+# zman renew
+/sbin/zfs snapshot largepool/base-100-disk-0@zman-daily-2019-11-11-14:00
+/sbin/zfs snapshot largepool/base-100-disk-0@zman-hourly-2019-11-11-14:00
+/sbin/zfs snapshot smallpool/data@zman-monthly-2019-11-11-14:00
+/sbin/zfs snapshot smallpool/data@zman-daily-2019-11-11-14:00
+/sbin/zfs snapshot smallpool/data@zman-hourly-2019-11-11-14:00
+```
+
+```bash
+# zman status
+ACTIVE SNAPSHOTS
+
+POOL                       FREQUENCY   CREATION DATE      EXPIRATION DATE    EXPIRE IN   NAME
+largepool/base-100-disk-0  daily       2019-11-11 14:00   2019-11-12 14:00   3 days      largepool/base-100-disk-0@zman-daily-2019-11-11-14:00
+largepool/base-100-disk-0  hourly      2019-11-11 14:00   2019-11-11 15:00   a day       largepool/base-100-disk-0@zman-daily-2019-11-11-14:00
 ```
