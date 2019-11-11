@@ -97,7 +97,7 @@ POOL                       FREQUENCY   CREATION DATE      EXPIRATION DATE    EXP
 largepool/base-100-disk-0  daily       2019-11-11 14:00   2019-11-12 14:00   3 days      largepool/base-100-disk-0@zman-daily-2019-11-11-14:00
 largepool/base-100-disk-0  hourly      2019-11-11 14:00   2019-11-11 15:00   a day       largepool/base-100-disk-0@zman-daily-2019-11-11-14:00
 smallpool/data             monthly     2019-11-11 14:00   2020-02-11 14:00   3 months    smallpool/data@zman-monthly-2019-11-11-14:00
-smallpool/data             daily       2019-11-11 14:00   2019-12-11 14:00   a month     smallpool/data@zman-daily-2019-11-11-14:00
+smallpool/data             daily       2019-11-11 14:00   2019-12-12 14:00   a month     smallpool/data@zman-daily-2019-11-11-14:00
 smallpool/data             hourly      2019-11-11 14:00   2020-11-12 14:00   a day       smallpool/data@zman-hourly-2019-11-11-14:00
 
 
