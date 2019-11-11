@@ -15,6 +15,6 @@ smallpool/data             49.5M  2.11T      280K  /smallpool/data
 ## Listing ZFS snapshots, an empty list for now...
 ```bash
 # zfs list -t snapshot
-NAME                                                   USED  AVAIL     REFER  MOUNTPOINT
+NAME  USED AVAIL REFER MOUNTPOINT
 ```
 
